@@ -1,10 +1,12 @@
 # CWZ, applicazione Android e HTML autonomo
 
-La versione in sviluppo **6.8.0** usa `CWZ_v6_8_0.html` come sorgente HTML comune.
+La versione in sviluppo **6.8.1** usa `CWZ_v6_8_1.html` come sorgente HTML comune.
 Durante la compilazione Android, Gradle copia esattamente questo file negli asset
 della WebView. Il file HTML può essere pubblicato su Aruba tramite HTTPS.
 
 ## Versioni HTML
+
+- [HTML 6.8.1](CWZ_v6_8_1.html): ascolto libero con pulsanti modalità, pausa aggiuntiva regolabile (0,5 s predefiniti), tono indipendente e quattro coppie cursore/campo numerico.
 
 - [HTML 6.8.0](CWZ_v6_8_0.html): cinque categorie selezionabili (lettere, cifre, punteggiatura, vocali accentate e prosign), VA, BT distinto da =, trascrizione per token, ascolto libero continuo con velocità carattere/effettiva indipendenti.
 - [HTML 6.7.8](CWZ_v6_7_8.html): versione precedente.
@@ -20,6 +22,9 @@ della WebView. Il file HTML può essere pubblicato su Aruba tramite HTTPS.
 Il progetto Android usa il file HTML 6.8.0. Le versioni precedenti restano separate; la pipeline verifica i token, la trascrizione e l'ascolto libero prima di pubblicare l'APK.
 
 ## Download e installazione
+
+- [HTML 6.8.1](CWZ_v6_8_1.html)
+- [APK 6.8.1](downloads/CWZ-6.8.1-debug.apk)
 
 - [HTML 6.8.0](CWZ_v6_8_0.html), per Aruba e uso offline.
 - [APK 6.8.0](downloads/CWZ-6.8.0-debug.apk), disponibile dopo il superamento dei test e la pubblicazione automatica.
