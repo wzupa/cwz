@@ -1,16 +1,18 @@
-name: Build CWZ 6.7.8
+name: Build CWZ 6.8.0
 on:
   push:
     branches: [main]
     paths:
-      - 'CWZ_v6_7_8.html'
-      - 'tests/group-validation-678.test.cjs'
+      - 'CWZ_v6_8_0.html'
+      - 'tests/group-validation-680.test.cjs'
+      - 'tests/cwz-680.test.cjs'
+      - 'tests/cwz-680-browser.test.cjs'
       - 'settings.gradle'
       - 'app/**'
       - '.github/workflows/build-cwz-670.yml'
   workflow_dispatch:
 concurrency:
-  group: cwz-678-build-main
+  group: cwz-680-build-main
   cancel-in-progress: true
 permissions:
   contents: write
@@ -34,8 +36,15 @@ jobs:
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
       - name: Install circular CWZ Android icon
         run: base64 --decode app/cwz-logo-base64.txt > app/src/main/res/drawable/ic_cwz.webp
-      - name: Regression tests for incomplete-group validation
-        run: node --test tests/group-validation-678.test.cjs
+      - name: CWZ token, scoring and timing regression tests
+        run: node --test tests/group-validation-680.test.cjs tests/cwz-680.test.cjs
+      - name: Install browser test dependencies
+        run: npm ci
+      - name: Browser integration tests
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium || true)"
+          if [ -z "$CHROMIUM_PATH" ]; then npx playwright-core install --with-deps chromium; fi
+          node --test tests/cwz-680-browser.test.cjs
       - name: Compile Android APK and run Android unit tests
         run: |
           chmod +x gradlew
@@ -43,16 +52,16 @@ jobs:
       - name: Name and checksum APK
         run: |
           mkdir -p downloads
-          cp app/build/outputs/apk/debug/app-debug.apk downloads/CWZ-6.7.8-debug.apk
-          cp CWZ_v6_7_8.html downloads/CWZ-6.7.8.html
-          sha256sum downloads/CWZ-6.7.8-debug.apk > downloads/CWZ-6.7.8-debug.apk.sha256
+          cp app/build/outputs/apk/debug/app-debug.apk downloads/CWZ-6.8.0-debug.apk
+          cp CWZ_v6_8_0.html downloads/CWZ-6.8.0.html
+          sha256sum downloads/CWZ-6.8.0-debug.apk > downloads/CWZ-6.8.0-debug.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
-          name: CWZ-6.7.8-APK
+          name: CWZ-6.8.0-APK
           path: |
-            downloads/CWZ-6.7.8-debug.apk
-            downloads/CWZ-6.7.8-debug.apk.sha256
-            downloads/CWZ-6.7.8.html
+            downloads/CWZ-6.8.0-debug.apk
+            downloads/CWZ-6.8.0-debug.apk.sha256
+            downloads/CWZ-6.8.0.html
           retention-days: 30
       - name: Publish built files as wzupa
         run: |
@@ -60,9 +69,9 @@ jobs:
           git config user.name 'wzupa'
           git config user.email '7878326+wzupa@users.noreply.github.com'
           git restore -- app/src/main/res/drawable/ic_cwz.webp
-          git add downloads/CWZ-6.7.8-debug.apk downloads/CWZ-6.7.8-debug.apk.sha256 downloads/CWZ-6.7.8.html
+          git add downloads/CWZ-6.8.0-debug.apk downloads/CWZ-6.8.0-debug.apk.sha256 downloads/CWZ-6.8.0.html
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Publish CWZ 6.7.8 build (automated)'
+          git commit -m 'Publish CWZ 6.8.0 build (automated)'
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             # Keep the new build artifacts when main has moved.

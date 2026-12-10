@@ -1,10 +1,13 @@
 # CWZ, applicazione Android e HTML autonomo
 
-La versione in sviluppo **6.7.5** usa `CWZ_v6_7_5.html` come sorgente HTML comune.
+La versione in sviluppo **6.8.0** usa `CWZ_v6_8_0.html` come sorgente HTML comune.
 Durante la compilazione Android, Gradle copia esattamente questo file negli asset
 della WebView. Il file HTML può essere pubblicato su Aruba tramite HTTPS.
 
 ## Versioni HTML
+
+- [HTML 6.8.0](CWZ_v6_8_0.html): cinque categorie selezionabili (lettere, cifre, punteggiatura, vocali accentate e prosign), VA, BT distinto da =, trascrizione per token, ascolto libero continuo con velocità carattere/effettiva indipendenti.
+- [HTML 6.7.8](CWZ_v6_7_8.html): versione precedente.
 
 - [HTML 6.7.5](CWZ_v6_7_5.html): Home completa, menu colorati e compatti, icone e contatto email nei crediti.
 
@@ -14,11 +17,14 @@ della WebView. Il file HTML può essere pubblicato su Aruba tramite HTTPS.
 - [HTML 6.7.2](CWZ_v6_7_2.html): riconoscimento di «kg» per «Kilo».\n- [HTML 6.7.1](CWZ_v6_7_1.html): pagina statistiche unificata, ripetizioni per gruppi e Passo/Passa.\n- [HTML 6.7.0](CWZ_v6_7_0.html): versione precedente con timer e gruppi vocali.\n- [HTML 6.6.3](CWZ_v6_6_3.html): versione vocale precedente, mantenuta senza modifiche.
 - [HTML stabile 6.4.4](CWZ_stabile_v6_4_4.html): versione precedente all’introduzione della voce, con esercizi da tastiera.
 
-Il progetto Android usa soltanto il file HTML 6.7.5. Le versioni 6.6.3 e
-6.4.4 restano separate. Lo script di build e i test del repository si
-riferiscono alla 6.7.5.
+Il progetto Android usa il file HTML 6.8.0. Le versioni precedenti restano separate; la pipeline verifica i token, la trascrizione e l'ascolto libero prima di pubblicare l'APK.
 
 ## Download e installazione
+
+- [HTML 6.8.0](CWZ_v6_8_0.html), per Aruba e uso offline.
+- [APK 6.8.0](downloads/CWZ-6.8.0-debug.apk), disponibile dopo il superamento dei test e la pubblicazione automatica.
+
+BT e = hanno lo stesso suono (-...-) ma restano separati come token e nelle statistiche. Le risposte acusticamente equivalenti non vengono penalizzate. Le vocali accentate seguono la convenzione italiana (Ì viene trasmessa come I). I prosign nel testo libero vanno racchiusi tra parentesi angolari, per esempio `<VA>`.
 
 - [HTML 6.7.5](CWZ_v6_7_5.html), per Aruba.
 - [APK 6.7.5](downloads/CWZ-6.7.5-debug.apk), pubblicata dopo i test automatici.

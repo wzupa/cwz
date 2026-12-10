@@ -143,7 +143,7 @@ public class MainActivity extends Activity {
     @Override protected void onPause() {
         foreground = false;
         getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        web.evaluateJavascript("if(typeof pause==='function'){pause();} window.CWZVoice && window.CWZVoice.pause();", null);
+        web.evaluateJavascript("if(typeof pause==='function'){pause();} window.CWZVoice && window.CWZVoice.pause(); window.CWZListen && window.CWZListen.stop();", null);
         voice.cancel();
         web.onPause();
         super.onPause();
