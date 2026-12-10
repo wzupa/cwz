@@ -36,9 +36,10 @@ jobs:
             exit 1
           fi
           umask 077
-          mkdir -p "$HOME/.android"
-          printf '%s' "$CWZ_SIGNING_KEY_B64" | base64 --decode > "$HOME/.android/debug.keystore"
-          keytool -list -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey | grep -F 'D5:28:41:55:9C:3B:22:76:77:C1:4A:95:EB:1D:98:77:11:22:DF:89:5B:3B:12:02:73:BA:FA:32:59:C4:62:0E'
+          mkdir -p "$RUNNER_TEMP/cwz-signing"
+          printf '%s' "$CWZ_SIGNING_KEY_B64" | base64 --decode > "$RUNNER_TEMP/cwz-signing/debug.keystore"
+          keytool -list -v -keystore "$RUNNER_TEMP/cwz-signing/debug.keystore" -storepass android -alias androiddebugkey | grep -F 'D5:28:41:55:9C:3B:22:76:77:C1:4A:95:EB:1D:98:77:11:22:DF:89:5B:3B:12:02:73:BA:FA:32:59:C4:62:0E'
+          echo "CWZ_KEYSTORE_PATH=$RUNNER_TEMP/cwz-signing/debug.keystore" >> "$GITHUB_ENV"
       - name: Install Android SDK 35
         run: |
           export ANDROID_HOME="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
@@ -66,7 +67,9 @@ jobs:
         run: |
           set -euo pipefail
           SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          "$SDK_ROOT/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | grep -Fi 'Signer #1 certificate SHA-256 digest: d52841559c3b227677c14a95eb1d98771122df895b3b120273bafa3259c4620e'
+          "$SDK_ROOT/build-tools/35.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | tee "$RUNNER_TEMP/cwz-cert.txt"
+          actual="$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/cwz-cert.txt" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          test "$actual" = 'd52841559c3b227677c14a95eb1d98771122df895b3b120273bafa3259c4620e'
       - name: Name and checksum APK
         run: |
           mkdir -p downloads
